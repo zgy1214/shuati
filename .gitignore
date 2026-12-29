@@ -1,5 +1,5 @@
 # Local credentials and WeChat DevTools preferences
-deepseek.local.json
+*.local.json
 .env
 .env.*
 !.env.example
@@ -13,11 +13,14 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 
-# Local source documents and UI references at the project root
+# Local source archive, import previews and loose reference files
+/source/
+/tmp/
 /*.[pP][dD][fF]
+/*.[dD][oO][cC][xX]
 /*.[jJ][pP][gG]
 
-# Experiment outputs and pre-edit question bank backups
+# Keep local copies from older checkouts out of Git
 /data/experiments/
 /data/questions.before*.json
 
