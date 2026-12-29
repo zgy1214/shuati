@@ -1,0 +1,16 @@
+<view class="page wrong-page">
+  <view class="wrong-head"><view><view class="title">错题本</view><view class="muted">共 {{total}} 道 · 按章节整理</view></view><button wx:if="{{total}}" class="clear-button" bindtap="clear">清空</button></view>
+  <view wx:if="{{!total}}" class="panel empty"><view class="empty-title">还没有错题</view><view class="muted">提交答案后，答错的题目会自动收录</view></view>
+  <view wx:for="{{groups}}" wx:key="chapter" wx:for-item="group" class="chapter-group">
+    <view class="group-title"><text>{{group.chapter}}</text><text class="group-count">{{group.items.length}} 题</text></view>
+    <view wx:for="{{group.items}}" wx:key="id" wx:for-item="item" class="swipe-cell">
+      <view class="delete-action" data-id="{{item.id}}" catchtap="removeItem">删除</view>
+      <view class="wrong-item" style="transform:translateX({{item.offset}}px)" data-index="{{item.wrongIndex}}" data-id="{{item.id}}" bindtap="openItem" bindtouchstart="touchStart" bindtouchmove="touchMove" bindtouchend="touchEnd">
+        <view class="item-top"><text class="type-tag">{{item.typeLabel}}</text><text class="item-number">第{{item.number}}题</text></view>
+        <view wx:if="{{item.section}}" class="chapter-line">{{item.section}}</view>
+        <view class="question-text">{{item.question}}</view>
+        <view class="swipe-hint" wx:if="{{!item.offset}}">左滑删除</view>
+      </view>
+    </view>
+  </view>
+</view>

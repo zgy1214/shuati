@@ -1,0 +1,48 @@
+{
+  "source": "D:\\杂项\\260915 小程序\\渠运初级.docx",
+  "total": 507,
+  "independentQuestionStarts": 507,
+  "independentAnswers": 507,
+  "fieldComparisonFailures": [],
+  "pageNumberResidues": [],
+  "types": {
+    "single": 168,
+    "multiple": 172,
+    "true_false": 167
+  },
+  "scope": "Full text comparison ignoring whitespace and recorded source cleanup. Business correctness of original answers is not evaluated.",
+  "runtimeRegression": "scripts/test_banks.js passed after cleanup for all 507 questions",
+  "findings": [
+    {
+      "id": "quyun-0136",
+      "field": "question",
+      "remove": "8687",
+      "sourceParagraph": 585,
+      "status": "resolved"
+    },
+    {
+      "id": "quyun-0238",
+      "field": "options.E",
+      "actual": "拉起数字人民币 APP 支付正确",
+      "expected": "拉起数字人民币 APP 支付",
+      "sourceParagraph": 950,
+      "cause": "Answer-marker splitting separates 正确 from 正确答案 and appends it to the last option.",
+      "status": "resolved"
+    },
+    {
+      "id": "quyun-0240",
+      "field": "question",
+      "remove": "146147",
+      "sourceParagraph": 956,
+      "status": "resolved"
+    },
+    {
+      "id": "quyun-0312",
+      "field": "options.C",
+      "remove": "166167",
+      "sourceParagraph": 1228,
+      "status": "resolved"
+    }
+  ],
+  "conclusion": "All 4 findings resolved. All 507 question bodies, options, answers and explanations match the normalized source after recorded cleanup. Exactly the 4 reviewed text fields changed; all other question fields are unchanged."
+}

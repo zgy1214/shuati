@@ -1,0 +1,12 @@
+<view class="library-page">
+  <scroll-view class="filters" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view class="filters-inner"><view wx:for="{{chapters}}" wx:key="*this" class="filter {{activeChapter === item ? 'active' : ''}}" data-chapter="{{item}}" bindtap="selectChapter">{{item}}</view></view>
+  </scroll-view>
+  <view class="page-heading"><text>收藏题目</text><text class="count">{{total}} 道</text></view>
+  <view wx:if="{{!items.length}}" class="empty"><text class="empty-title">暂无收藏</text><text class="empty-text">在做题页点击星标收藏题目</text></view>
+  <view wx:for="{{items}}" wx:key="id" class="favorite-item" data-index="{{index}}" bindtap="openQuestion">
+    <view class="item-head"><text class="type">{{item.type === 'single' ? '单选题' : item.type === 'multiple' ? '多选题' : '判断题'}}</text><text class="remove" data-index="{{index}}" catchtap="removeFavorite">取消收藏</text></view>
+    <view class="question">{{item.question}}</view>
+    <view class="source">{{item.chapter}} · {{item.section}}</view>
+  </view>
+</view>

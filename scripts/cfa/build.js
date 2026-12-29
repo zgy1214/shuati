@@ -1,0 +1,142 @@
+// Run with Node, outside the mini program. Only precompiled spans and local fonts ship.
+const fs = require('node:fs')
+const path = require('node:path')
+const assert = require('node:assert/strict')
+const parse = require('@rojer/katex-mini').default
+const output = path.resolve(__dirname, '../../miniprogram/data/cfa-l1')
+const labels = 'ABC'
+const expressions = new Map()
+const formulas = []
+
+// Keep repeated spans small and leave the rest of the question as plain text.
+function pack(node) {
+  if (node.type === 'text') return node.text
+  assert.equal(node.name, 'span', 'Unsupported offline formula node')
+  return [node.attrs.class.trim(), node.attrs.style, node.children.map(pack)]
+}
+function formula(latex, displayMode) {
+  const key = JSON.stringify([latex, displayMode])
+  if (!expressions.has(key)) {
+    const nodes = parse(latex, { displayMode, throwError: true, strict: 'error', trust: false })
+    assert.equal(nodes.length, 1)
+    expressions.set(key, formulas.length)
+    formulas.push(pack(nodes[0]))
+  }
+  return expressions.get(key)
+}
+function paragraphs(text) {
+  return text.split('\n').map(line => {
+    const display = line.match(/^\\\[(.+)\\\]$/)
+    if (display) return { display: true, compact: display[1].length > 60 || undefined, parts: [formula(display[1], true)] }
+    const parts = line.split(/\\\((.+?)\\\)/g).map((part, i) => {
+      if (i % 2) return formula(part, false)
+      assert(!part.includes('\\'), 'Unparsed TeX: ' + part)
+      return part
+    })
+    return { parts }
+  })
+}
+function compile(s) {
+  assert((s.stem || s.table) && s.topic && s.objective && /^[ABC]$/.test(s.answer))
+  assert(typeof s.stemZh === 'string' && s.stemZh.includes('？'), s.code + '-' + s.number)
+  for (const values of [s.options, s.optionsZh, s.en, s.zh]) {
+    assert(Array.isArray(values), s.code + '-' + s.number)
+    assert.equal(values.length, 3)
+    assert(values.every(x => x.trim()))
+  }
+  if (s.table) assert(s.table.rows.every(row => row.length === s.table.rows[0].length))
+  const solutions = { zh: [], en: [] }
+  const options = s.options.map((text, i) => {
+    const key = labels[i]
+    const correct = s.answer === key
+    const prefix = correct ? 'Correct' : 'Incorrect'
+    assert(s.en[i].startsWith(prefix + ' '), s.code + ' ' + key)
+    solutions.zh.push(paragraphs(s.zh[i]))
+    solutions.en.push(paragraphs(s.en[i].slice(prefix.length + 1)))
+    return { key, text, textZh: s.optionsZh[i] }
+  })
+  const columns = s.table && s.table.rows[0].length
+  return {
+    id: 'cfa-l1-' + s.code + '-' + s.number, type: 'single',
+    chapter: s.subject, section: '原题 ' + s.number, number: s.number,
+    question: [s.stem, s.after].filter(Boolean).join(' '),
+    stem: s.stem, after: s.after, stemZh: s.stemZh, options, answer: [s.answer],
+    table: s.table && { ...s.table, compact: columns >= 4, width: columns <= 4 || s.table.rows.length === 1 ? 0 : columns * 174, rows: s.table.rows.map((cells, id) => ({ id, cells: cells.map((text, id) => ({ id, text })) })) },
+    solutions, supplement: s.note && paragraphs(s.note), topic: s.topic, objective: s.objective,
+    meta: { code: s.code, sourcePage: s.page, sourceNumber: s.number, answerFile: (s.answerFile || s.subject) + '.pdf',
+      repair: s.repair, repairReason: s.reason }
+  }
+}
+
+function offlineStyles() {
+  const modules = path.join(__dirname, 'node_modules')
+  const css = fs.readFileSync(path.join(modules, '@rojer/katex-mini/dist/index.wxss'), 'utf8')
+  const fonts = ['Main-Regular', 'Math-Italic', 'Size1-Regular', 'Size2-Regular']
+  const local = css.replace(/@font-face\{[^}]*\}/g, face => {
+    const name = fonts.find(font => face.includes('KaTeX_' + font + '.woff2'))
+    if (!name) return ''
+    const file = path.join(modules, 'katex/dist/fonts/KaTeX_' + name + '.woff2')
+    const data = fs.readFileSync(file).toString('base64')
+    return face.replace(/src:[^;}]+/, 'src:url("data:font/woff2;base64,' + data + '") format("woff2")')
+  })
+  assert(!local.includes('https:') && local.match(/data:font/g).length === fonts.length)
+  const license = fs.readFileSync(path.join(modules, 'katex/LICENSE'), 'utf8')
+  return '/* KaTeX-mini (rojer, ISC) / KaTeX\n' + license + '*/\n' + local + '\n'
+}
+const zlib = require('node:zlib')
+const mini = path.resolve(__dirname, '../../miniprogram')
+const vendor = path.join(__dirname, 'node_modules/tiny-inflate')
+const license = fs.readFileSync(path.join(vendor, 'LICENSE'), 'utf8')
+fs.writeFileSync(path.join(mini, 'utils/inflate.js'), '/* tiny-inflate\n' + license + '*/\n' + fs.readFileSync(path.join(vendor, 'index.js'), 'utf8'))
+
+function emit(file, data, prefix = '../../') {
+  const buf = Buffer.from(JSON.stringify(data))
+  const encoded = zlib.deflateRawSync(buf, { level: 9 }).toString('base64')
+  const body = "module.exports = require('" + prefix + "utils/unpack')('" + encoded + "', " + buf.length + ")\n"
+  fs.writeFileSync(file, '// Generated by scripts/cfa/build.js\n' + body)
+  assert.deepEqual(require(file), JSON.parse(buf.toString()))
+}
+
+const counts = { fsa: 130, ci: 67, eq: 154, fi: 106, eco: 76, alt: 61, qm: 93, der: 65, eth: 148, pm: 100 }
+const source = require('../../data/banks/cfa-l1/questions.json')
+assert.equal(source.length, 1000)
+const configFile = path.join(mini, 'app.json')
+const config = JSON.parse(fs.readFileSync(configFile, 'utf8'))
+config.subPackages = (config.subPackages || []).filter(p => !p.root.startsWith('original/'))
+const entries = []
+const chapters = new Set()
+fs.mkdirSync(output, { recursive: true })
+for (const [code, count] of Object.entries(counts)) {
+  const group = source.filter(s => s.code === code).sort((a, b) => a.number - b.number)
+  assert.equal(group.length, count)
+  const root = 'original/' + code
+  const dir = path.join(mini, root)
+  for (const [i, s] of group.entries()) {
+    assert.equal(s.number, i + 1)
+    assert.equal(s.subject, group[0].subject)
+    assert(fs.statSync(path.join(dir, s.number + '.png')).size > 1000)
+  }
+  chapters.add(group[0].subject)
+  emit(path.join(output, code + '.js'), group.map(compile))
+  entries.push("require('./" + code + "')")
+  config.subPackages.push({ root, pages: ['source'] })
+  fs.writeFileSync(path.join(dir, 'source.js'), "Page(require('../../utils/original')('" + code + "', " + count + "))\n")
+  fs.writeFileSync(path.join(dir, 'source.wxml'), '<scroll-view scroll-x="{{true}}" scroll-y="{{true}}" style="height:100vh;background:#fff">\n' +
+    '  <view style="text-align:center;font-size:26rpx;padding:20rpx;color:#536276">{{zoom ? "滑动查看，点图缩小" : "点图放大查看英文原页"}}</view>\n' +
+    '  <image wx:if="{{src}}" src="{{src}}" mode="widthFix" bindtap="toggleZoom" style="display:block;width:{{zoom ? \'940px\' : \'100%\'}}"></image>\n</scroll-view>\n')
+}
+assert.equal(chapters.size, 10)
+fs.writeFileSync(configFile, JSON.stringify(config, null, 2) + '\n')
+fs.writeFileSync(path.join(output, 'index.js'), 'module.exports = [].concat(\n  ' + entries.join(',\n  ') + '\n)\n')
+emit(path.join(output, 'formulas.js'), formulas)
+fs.writeFileSync(path.join(output, 'math.wxss'), offlineStyles())
+
+// Retain the old bank's entry points and require a lossless round trip.
+const legacy = require('../../data/questions.json')
+assert.deepEqual(require(path.join(mini, 'data/index')), legacy)
+for (let i = 0; i * 200 < legacy.length; i++) {
+  const file = path.join(mini, 'data/questions-' + i + '.js')
+  delete require.cache[file]
+  emit(file, legacy.slice(i * 200, i * 200 + 200), '../')
+}
+console.log('Built %d questions and %d unique offline formulas.', source.length, formulas.length)

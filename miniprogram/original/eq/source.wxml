@@ -1,0 +1,4 @@
+<scroll-view scroll-x="{{true}}" scroll-y="{{true}}" style="height:100vh;background:#fff">
+  <view style="text-align:center;font-size:26rpx;padding:20rpx;color:#536276">{{zoom ? "滑动查看，点图缩小" : "点图放大查看英文原页"}}</view>
+  <image wx:if="{{src}}" src="{{src}}" mode="widthFix" bindtap="toggleZoom" style="display:block;width:{{zoom ? '940px' : '100%'}}"></image>
+</scroll-view>

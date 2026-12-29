@@ -1,0 +1,110 @@
+<view class="practice" wx:if="{{question}}">
+  <view class="top">
+    <text class="type-label">{{typeLabel}}</text>
+    <view class="mode-switch">
+      <view class="mode-item {{practiceMode === 'answer' ? 'active' : ''}}" data-mode="answer" bindtap="togglePracticeMode">刷题模式</view>
+      <view class="mode-item {{practiceMode === 'recite' ? 'active' : ''}}" data-mode="recite" bindtap="togglePracticeMode">背题模式</view>
+    </view>
+    <text class="count">{{progressText}}</text>
+  </view>
+  <swiper class="swiper" current="{{current}}" bindchange="onChange" duration="220">
+    <swiper-item wx:for="{{list}}" wx:key="id">
+      <scroll-view class="question-scroll" scroll-y="{{true}}" enhanced="{{true}}" bounces="{{true}}" fast-deceleration="{{true}}" wx:if="{{item.id === question.id}}">
+        <view class="question-wrap">
+          <view wx:if="{{question.solutions}}" class="case">
+            <view class="case-source">
+              <text>{{question.chapter}} · {{question.section}}</text>
+              <text wx:if="{{question.meta.repair}}" class="case-repair">{{question.meta.repair}}</text>
+            </view>
+            <view>{{question.stem}}</view>
+            <scroll-view wx:if="{{question.table}}" scroll-x="{{true}}" class="case-scroll">
+            <view style="min-width:{{question.table.width}}rpx" class="case-table {{question.table.compact ? 'case-compact' : ''}} {{question.table.labels ? 'case-labels' : ''}}">
+              <view wx:for="{{question.table.rows}}" wx:for-item="row" wx:key="id" class="case-row {{question.table.header && row.id === 0 ? 'case-heading' : ''}}">
+                <view wx:for="{{row.cells}}" wx:for-item="cell" wx:for-index="ci" wx:key="id" class="case-cell {{ci === 0 && !question.table.header ? 'case-label' : ''}}">{{cell.text}}</view>
+              </view>
+            </view>
+            </scroll-view>
+            <view class="scroll-tip" wx:if="{{question.table.width}}">左右滑动查看表格</view>
+            <view wx:if="{{question.after}}">{{question.after}}</view>
+          </view>
+          <view wx:else class="question">{{question.question}}</view>
+          <view wx:for="{{options}}" wx:key="key" class="option {{question.solutions ? 'case-option' : ''}} {{item.selectedClass}} {{item.correctClass}} {{item.wrongClass}}" data-key="{{item.key}}" bindtap="select"><text wx:if="{{question.solutions}}" class="case-key">{{item.key}}.</text><text wx:else>{{item.key}}、</text><text>{{item.text}}</text></view>
+          <view wx:if="{{question.type === 'true_false'}}" class="tf-row">
+            <button class="option tf {{trueClass}} {{trueWrongClass}}" data-key="正确" bindtap="select">正确</button>
+            <button class="option tf {{falseClass}} {{falseWrongClass}}" data-key="错误" bindtap="select">错误</button>
+          </view>
+          <view wx:if="{{showAnswer}}" class="result">
+            <text class="result-title">{{submitted ? resultText : '答案与解析'}}</text>
+            <text>正确答案：{{answerText}}</text>
+            <view class="explanation bilingual" wx:if="{{question.solutions}}">
+              <view class="language-tabs">
+                <view class="language {{language === 'zh' ? 'chosen' : ''}}" data-language="zh" bindtap="changeLanguage">中文解析</view>
+                <view class="language {{language === 'en' ? 'chosen' : ''}}" data-language="en" bindtap="changeLanguage">英文原文</view>
+              </view>
+              <view class="original-wrap">
+                <view wx:if="{{language === 'zh' && question.stemZh}}" class="translation-toggle" bindtap="toggleTranslation">
+                  <text>题干翻译</text><text class="translation-action">{{translationCollapsed ? '展开' : '收起'}}</text>
+                </view>
+                <text wx:else class="case-reference">{{language === 'en' ? '英文转录，部分算式已重排' : ''}}</text>
+                <text class="original-link" bindtap="openOriginal">查看英文原页 ›</text>
+              </view>
+              <text wx:if="{{language === 'zh' && question.stemZh && !translationCollapsed}}" class="stem-translation">{{question.stemZh}}</text>
+              <view wx:for="{{solution.rows}}" wx:for-item="entry" wx:key="key" class="reason {{entry.correct ? 'reason-correct' : ''}}">
+                <view wx:if="{{entry.option}}" class="reason-heading">
+                  <text class="reason-option">{{entry.key}}. {{entry.option}}</text>
+                  <text class="reason-verdict">{{entry.verdict}}</text>
+                </view>
+                <block wx:for="{{entry.lines}}" wx:for-item="line" wx:key="index">
+                  <scroll-view wx:if="{{line.display}}" class="equation" scroll-x="{{true}}">
+                    <rich-text class="equation-inner {{line.compact ? 'compact-math' : ''}}" nodes="{{line.nodes}}"></rich-text>
+                  </scroll-view>
+                  <rich-text wx:else class="reason-line" nodes="{{line.nodes}}"></rich-text>
+                </block>
+              </view>
+              <view wx:if="{{solution.note.length}}" class="solution-note">
+                <text class="note-label">补充</text>
+                <rich-text wx:for="{{solution.note}}" wx:key="index" class="reason-line" nodes="{{item.nodes}}"></rich-text>
+              </view>
+              <view wx:if="{{language === 'en'}}" class="objective">
+                <text class="note-label">{{question.topic}}</text>
+                <view>• {{question.objective}}</view>
+              </view>
+              <view class="case-reference">题册第 {{question.meta.sourcePage}} 页 · {{question.meta.answerFile}} 第 {{question.meta.sourceNumber}} 页</view>
+              <view wx:if="{{question.meta.repairReason}}" class="case-reference">{{question.meta.repairReason}}</view>
+            </view>
+            <view wx:else class="explanation">
+              <view class="explanation-heading"><text class="explanation-title">题目解析</text><text class="explanation-source" wx:if="{{explanationSource}}">{{explanationSource}}</text></view>
+              <text class="explanation-notice" wx:if="{{explanationNotice}}">{{explanationNotice}}</text>
+              <text class="explanation-text">{{explanationText}}</text>
+            </view>
+            <view class="note-preview">
+              <view class="note-heading"><text>我的笔记</text><text class="note-edit" bindtap="openNote">{{noteText ? '编辑' : '写笔记'}}</text></view>
+              <text class="note-empty" wx:if="{{!noteText}}">还没有记录笔记</text>
+              <text class="note-text" wx:else>{{noteText}}</text>
+            </view>
+          </view>
+        </view>
+      </scroll-view>
+    </swiper-item>
+  </swiper>
+  <view class="tools">
+    <button class="tool" bindtap="toggleAnswer"><text class="tool-icon">答</text><text>{{showAnswer ? '收起解析' : '答案解析'}}</text></button>
+    <button class="tool" bindtap="openNote"><text class="tool-icon">记</text><text>笔记</text></button>
+    <button class="tool {{favoriteClass}}" bindtap="toggleFavorite"><text class="tool-icon star">{{favoriteIcon}}</text><text>收藏</text></button>
+    <button class="tool" bindtap="openAnswerCard"><text class="tool-icon">卡</text><text>答题卡</text></button>
+  </view>
+  <view class="bottom">
+    <button class="nav" bindtap="previous" disabled="{{current === 0}}">上一题</button>
+    <button class="submit" bindtap="submit" disabled="{{practiceMode === 'recite'}}">{{practiceMode === 'recite' ? '背题浏览' : (submitted ? '已提交' : '提交答案')}}</button>
+    <button class="nav" bindtap="next" disabled="{{current === list.length - 1}}">下一题</button>
+  </view>
+</view>
+<view wx:else class="page"><view class="panel">本练习暂无题目</view></view>
+<view class="note-mask" wx:if="{{noteEditorOpen}}" catchtap="closeNote">
+  <view class="note-dialog" catchtap="stopPropagation">
+    <view class="dialog-title">我的笔记</view>
+    <textarea class="note-input" value="{{noteDraft}}" bindinput="onNoteInput" maxlength="1000" auto-focus placeholder="记录这道题的要点、易错点或记忆方法"></textarea>
+    <view class="dialog-count">{{noteDraft.length}} / 1000</view>
+    <view class="dialog-actions"><button class="dialog-cancel" bindtap="closeNote">取消</button><button class="dialog-save" bindtap="saveNote">保存</button></view>
+  </view>
+</view>

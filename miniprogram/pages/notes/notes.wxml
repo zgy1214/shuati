@@ -1,0 +1,13 @@
+<view class="library-page">
+  <scroll-view class="filters" scroll-x="{{true}}" enhanced="{{true}}" show-scrollbar="{{false}}">
+    <view class="filters-inner"><view wx:for="{{chapters}}" wx:key="*this" class="filter {{activeChapter === item ? 'active' : ''}}" data-chapter="{{item}}" bindtap="selectChapter">{{item}}</view></view>
+  </scroll-view>
+  <view class="page-heading"><text>全部笔记</text><text class="count">{{total}} 条</text></view>
+  <view wx:if="{{!items.length}}" class="empty"><text class="empty-title">暂无笔记</text><text class="empty-text">在做题页点击“笔记”记录易错点</text></view>
+  <view wx:for="{{items}}" wx:key="id" class="note-item" data-index="{{index}}" bindtap="openQuestion">
+    <view class="item-head"><text class="chapter">{{item.chapter}}</text><text class="delete" data-index="{{index}}" catchtap="removeNote">删除</text></view>
+    <view class="note-content">{{item.content}}</view>
+    <view class="question-source">原题：{{item.question}}</view>
+    <view class="updated">{{item.updatedText}}</view>
+  </view>
+</view>

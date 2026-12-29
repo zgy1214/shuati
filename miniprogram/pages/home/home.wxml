@@ -1,0 +1,21 @@
+<view class="page">
+  <picker mode="selector" range="{{banks}}" range-key="name" value="{{bankIndex}}" bindchange="switchBank">
+    <view class="bank-picker">
+      <view class="bank-label">当前题库</view>
+      <view class="bank-heading"><text class="bank-name">{{bankName}}</text><text class="bank-switch">切换 ›</text></view>
+      <view class="bank-description">{{bankDescription}}</view>
+    </view>
+  </picker>
+  <view class="bank-hint">每个题库的学习进度、错题、收藏和笔记独立保存</view>
+  <view class="panel">
+    <view><text class="big">{{total}}</text><text class="muted"> 道题</text></view>
+    <view class="progress"><view class="bar" style="width:{{progress}}%"></view></view>
+    <view class="muted">已完成 {{done}} 道 · 正确率 {{accuracy}}%</view>
+  </view>
+  <button class="primary" bindtap="start">开始刷题</button>
+  <button class="ghost" bindtap="random">随机练习</button>
+  <view class="panel quick" bindtap="openAnswerCard"><text>答题卡</text><text class="muted">查看各章节进度 ›</text></view>
+  <view class="panel quick" bindtap="openFavorites"><text>我的收藏</text><text class="muted">{{favoriteCount}} 道 ›</text></view>
+  <view class="panel quick" bindtap="openNotes"><text>我的笔记</text><text class="muted">{{noteCount}} 条 ›</text></view>
+  <view class="panel quick" bindtap="openWrong"><text>错题本</text><text class="muted">{{wrongCount}} 道错题 ›</text></view>
+</view>

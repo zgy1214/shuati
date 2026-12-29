@@ -1,0 +1,2 @@
+<view class="page"><view class="title">章节练习</view><view class="muted">选择章节开始，进度会自动保存</view>
+  <view wx:for="{{chapters}}" wx:key="name" class="panel chapter" data-index="{{index}}" bindtap="open"><view class="chapter-name">{{item.name}}</view><view class="muted">已答 {{item.done}} / {{item.total}} · 正确率 {{item.accuracy}}%</view><view class="progress"><view class="bar" style="width:{{item.progress}}%"></view></view></view></view>

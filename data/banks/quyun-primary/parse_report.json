@@ -1,0 +1,144 @@
+{
+  "sourceFile": "D:\\杂项\\260915 小程序\\渠运初级.docx",
+  "sourceSha256": "621c10e9b9d07073e1bb101a8e57ecd4e89eed5ea5e779a715e9312bfb6a32bf",
+  "paragraphs": 2030,
+  "answerMarkers": 507,
+  "total": 507,
+  "types": {
+    "single": 168,
+    "multiple": 172,
+    "true_false": 167
+  },
+  "chapters": {
+    "第一章 公共基础": 48,
+    "第二章 个人业务": 125,
+    "第三章 对公业务": 33,
+    "第四章 网点服务管理": 17,
+    "第五章 数字人民币": 95,
+    "第六章 渠道管理": 36,
+    "第七章 运营管理": 99,
+    "第八章 核心理念": 12,
+    "第九章 风险与合规管理": 42
+  },
+  "explanationsFromSource": 4,
+  "inferredTypes": [
+    "quyun-0454",
+    "quyun-0455",
+    "quyun-0456",
+    "quyun-0457",
+    "quyun-0458"
+  ],
+  "numberingWarnings": [
+    {
+      "id": "quyun-0208",
+      "sourceNumber": 2,
+      "previousNumber": 0,
+      "note": "Source numbering retained; app navigation uses unique IDs and list indexes"
+    },
+    {
+      "id": "quyun-0362",
+      "sourceNumber": 33,
+      "previousNumber": 2,
+      "note": "Source numbering retained; app navigation uses unique IDs and list indexes"
+    },
+    {
+      "id": "quyun-0363",
+      "sourceNumber": 4,
+      "previousNumber": 33,
+      "note": "Source numbering retained; app navigation uses unique IDs and list indexes"
+    }
+  ],
+  "cleanups": [
+    {
+      "paragraph": 16,
+      "before": "12道预约并到店签署协议、交付现金实物，后续我行在约定时间内完成现金清点并存入客户指 ",
+      "after": "道预约并到店签署协议、交付现金实物，后续我行在约定时间内完成现金清点并存入客户指",
+      "reason": "embedded page number"
+    },
+    {
+      "paragraph": 99,
+      "before": "17调用预填单信息复用至柜面交易对应栏位，套打印凭证交由客户签字确认或在柜外清进行电 ",
+      "after": "调用预填单信息复用至柜面交易对应栏位，套打印凭证交由客户签字确认或在柜外清进行电",
+      "reason": "embedded page number"
+    },
+    {
+      "paragraph": 422,
+      "before": "A.1.92 B1.9 C.1.8 D.0.95",
+      "after": "A.1.92 B.1.9 C.1.8 D.0.95",
+      "reason": "missing option separator"
+    },
+    {
+      "paragraph": 585,
+      "before": "8687",
+      "after": "",
+      "reason": "embedded page numbers"
+    },
+    {
+      "paragraph": 625,
+      "before": "答案：错88",
+      "after": "答案：错",
+      "reason": "trailing page number"
+    },
+    {
+      "paragraph": 714,
+      "before": "120（二）多选题 ",
+      "after": "（二）多选题",
+      "reason": "embedded page number"
+    },
+    {
+      "paragraph": 753,
+      "before": "121客户验资情况的书面证明。（ ） ",
+      "after": "客户验资情况的书面证明。（ ）",
+      "reason": "embedded page number"
+    },
+    {
+      "paragraph": 917,
+      "before": "1452.每个手机号在我行仅可开立（ ）钱包。 ",
+      "after": "2.每个手机号在我行仅可开立（ ）钱包。",
+      "reason": "embedded page number"
+    },
+    {
+      "paragraph": 956,
+      "before": "146147",
+      "after": "",
+      "reason": "embedded page numbers"
+    },
+    {
+      "paragraph": 1094,
+      "before": "157答案：B ",
+      "after": "答案：B",
+      "reason": "embedded page number"
+    },
+    {
+      "paragraph": 1151,
+      "before": "161162",
+      "after": "",
+      "reason": "embedded page numbers"
+    },
+    {
+      "paragraph": 1165,
+      "before": "答案“C",
+      "after": "答案：C",
+      "reason": "answer separator typo"
+    },
+    {
+      "paragraph": 1228,
+      "before": "166167",
+      "after": "",
+      "reason": "embedded page numbers"
+    },
+    {
+      "paragraph": 1291,
+      "before": "174B.个人 AUM 达到 5 万元客户数量高于 500 户，公司机构有效客户数高于 100 户 ",
+      "after": "B.个人 AUM 达到 5 万元客户数量高于 500 户，公司机构有效客户数高于 100 户",
+      "reason": "embedded page number"
+    },
+    {
+      "paragraph": 1798,
+      "before": "257民性，深刻理解中国特色金融发展之路的本质特征，牢记“八个坚持”,包括（ ） ",
+      "after": "民性，深刻理解中国特色金融发展之路的本质特征，牢记“八个坚持”,包括（ ）",
+      "reason": "embedded page number"
+    }
+  ],
+  "issues": []
+}

@@ -1,0 +1,30 @@
+<view class="answer-card">
+  <scroll-view class="chapter-tabs" scroll-x enhanced show-scrollbar="{{false}}">
+    <view class="chapter-tabs-inner">
+      <view wx:for="{{chapters}}" wx:key="name" class="chapter-tab {{item.activeClass}}" data-index="{{index}}" bindtap="selectChapter">{{item.shortName}}</view>
+    </view>
+  </scroll-view>
+
+  <view class="chapter-header">
+    <view class="chapter-name">{{chapterName}}</view>
+    <view class="summary">
+      <view><text class="summary-number">{{done}}</text><text class="summary-label"> / {{total}} 已答</text></view>
+      <view><text class="summary-number">{{accuracy}}%</text><text class="summary-label"> 正确率</text></view>
+    </view>
+    <view class="progress"><view class="progress-bar" style="width:{{total ? done / total * 100 : 0}}%"></view></view>
+  </view>
+
+  <view class="legend">
+    <view class="legend-item"><text class="legend-box correct"></text><text>答对</text></view>
+    <view class="legend-item"><text class="legend-box wrong"></text><text>答错</text></view>
+    <view class="legend-item"><text class="legend-box pending"></text><text>已选择</text></view>
+    <view class="legend-item"><text class="legend-box unanswered"></text><text>未答</text></view>
+  </view>
+
+  <view wx:for="{{groups}}" wx:key="type" wx:for-item="group" class="question-group">
+    <view class="group-title"><text>{{group.title}}</text><text class="group-count">{{group.count}} 道</text></view>
+    <view class="number-grid">
+      <view wx:for="{{group.items}}" wx:key="id" wx:for-item="question" class="number-cell {{question.statusClass}}" data-index="{{question.chapterIndex}}" bindtap="openQuestion" aria-label="第{{question.displayNumber}}题，{{question.statusText}}">{{question.displayNumber}}</view>
+    </view>
+  </view>
+</view>

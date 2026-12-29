@@ -1,0 +1,27 @@
+# Local credentials and WeChat DevTools preferences
+deepseek.local.json
+.env
+.env.*
+!.env.example
+project.private.config.json
+private.*.key
+
+# Dependencies and caches
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+
+# Local source documents and UI references at the project root
+/*.[pP][dD][fF]
+/*.[jJ][pP][gG]
+
+# Experiment outputs and pre-edit question bank backups
+/data/experiments/
+/data/questions.before*.json
+
+# OS metadata and logs
+Thumbs.db
+.DS_Store
+*.log

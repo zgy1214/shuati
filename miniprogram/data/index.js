@@ -1,0 +1,11 @@
+var questions = [];
+questions = questions.concat(require('./questions-0'));
+questions = questions.concat(require('./questions-1'));
+questions = questions.concat(require('./questions-2'));
+questions = questions.concat(require('./questions-3'));
+questions = questions.concat(require('./questions-4'));
+questions = questions.concat(require('./questions-5'));
+questions = questions.concat(require('./questions-6'));
+questions = questions.concat(require('./questions-7'));
+questions = questions.concat(require('./questions-8'));
+module.exports = questions;

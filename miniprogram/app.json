@@ -1,0 +1,100 @@
+{
+  "pages": [
+    "pages/home/home",
+    "pages/chapters/chapters",
+    "pages/answer-card/answer-card",
+    "pages/practice/practice",
+    "pages/favorites/favorites",
+    "pages/notes/notes",
+    "pages/wrong/wrong",
+    "pages/stats/stats"
+  ],
+  "window": {
+    "navigationBarTitleText": "刷题练习",
+    "navigationBarBackgroundColor": "#f7f8fa",
+    "navigationBarTextStyle": "black",
+    "backgroundColor": "#f7f8fa"
+  },
+  "tabBar": {
+    "color": "#8a8f98",
+    "selectedColor": "#1f6feb",
+    "backgroundColor": "#ffffff",
+    "borderStyle": "white",
+    "list": [
+      {
+        "pagePath": "pages/home/home",
+        "text": "刷题"
+      },
+      {
+        "pagePath": "pages/wrong/wrong",
+        "text": "错题"
+      },
+      {
+        "pagePath": "pages/stats/stats",
+        "text": "统计"
+      }
+    ]
+  },
+  "subPackages": [
+    {
+      "root": "original/fsa",
+      "pages": [
+        "source"
+      ]
+    },
+    {
+      "root": "original/ci",
+      "pages": [
+        "source"
+      ]
+    },
+    {
+      "root": "original/eq",
+      "pages": [
+        "source"
+      ]
+    },
+    {
+      "root": "original/fi",
+      "pages": [
+        "source"
+      ]
+    },
+    {
+      "root": "original/eco",
+      "pages": [
+        "source"
+      ]
+    },
+    {
+      "root": "original/alt",
+      "pages": [
+        "source"
+      ]
+    },
+    {
+      "root": "original/qm",
+      "pages": [
+        "source"
+      ]
+    },
+    {
+      "root": "original/der",
+      "pages": [
+        "source"
+      ]
+    },
+    {
+      "root": "original/eth",
+      "pages": [
+        "source"
+      ]
+    },
+    {
+      "root": "original/pm",
+      "pages": [
+        "source"
+      ]
+    }
+  ]
+}
